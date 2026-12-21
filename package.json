@@ -1,0 +1,19 @@
+{
+  "name": "lm-collector",
+  "version": "1.0.0",
+  "description": "Сайт для продажи LM-приложения для сбора контактов Telegram-ботов",
+  "scripts": {
+    "deploy": "gh-pages -d ."
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "collector",
+    "lm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
