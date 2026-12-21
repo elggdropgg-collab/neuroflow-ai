@@ -1,137 +1,347 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlowTask — Приложение для управления задачами</title>
-  <meta name="description" content="FlowTask — умный помощник для планирования и управления задачами. Повысьте продуктивность уже сегодня!">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LM-Collector — Собирайте контакты для Telegram-ботов</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #8b5cf6;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+            background: radial-gradient(ellipse at top, rgba(37,99,235,0.15), transparent 60%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(37,99,235,0.3);
+        }
+
+        /* Features */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 30px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+
+        .card:hover {
+            background: rgba(255,255,255,0.06);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            text-align: center;
+        }
+
+        .pricing-card {
+            background: rgba(255,255,255,0.04);
+            border: 2px solid rgba(37,99,235,0.3);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.popular {
+            background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(139,92,246,0.15));
+            border-color: rgba(37,99,235,0.6);
+        }
+
+        .pricing-card.popular .badge {
+            background: var(--secondary);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            color: #cbd5e1;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: #4ade80;
+            margin-right: 10px;
+        }
+
+        /* Demo */
+        .demo {
+            background: rgba(0,0,0,0.3);
+            padding: 60px 0;
+        }
+
+        .demo-screenshot {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            height: 300px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .contact a {
+            color: #4ade80;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <nav class="navbar">
-    <a href="#hero">FlowTask</a>
-    <a href="#features">Возможности</a>
-    <a href="#app-preview">Демо</a>
-    <a href="#pricing">Цены</a>
-    <a href="#download">Скачать</a>
-  </nav>
-
-  <section id="hero">
-    <div class="hero-content">
-      <h1>FlowTask</h1>
-      <p class="hero-subtitle">Ваш персональный помощник для управления задачами</p>
-      <p class="hero-description">
-        FlowTask помогает вам планировать, организовывать и отслеживать задачи, 
-        чтобы вы никогда не теряли фокус на главном.
-      </p>
-      <div class="cta-buttons">
-        <a href="#download" class="btn btn-primary">Скачать бесплатно</a>
-        <a href="#app-preview" class="btn btn-secondary">Попробовать в браузере</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="app-mockup">
-        <div class="app-header">
-          <span>FlowTask</span>
-          <span class="notification-dot"></span>
+    <header>
+        <div class="container">
+            <div class="logo">🤖 LM-Collector</div>
         </div>
-        <div class="app-tabs">
-          <span class="tab active">Все задачи</span>
-          <span class="tab">Просмотренные</span>
-          <span class="tab">Выделенные</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Собирайте контакты для Telegram-ботов</h1>
+                <p>Интеллектуальный сборщик контактов с машинным обучением. Автоматически находите и сохраняйте пользователей, которые хотят купить ваш Telegram-бот.</p>
+                <a href="#pricing" class="cta">Начать бесплатно</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Как это работает</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-icon">📧</div>
+                        <h3>Автоматический сбор</h3>
+                        <p>LM-Collector сканирует целевую аудиторию, находит контакты и сохраняет их в вашу CRM или Telegram.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h3>Интеграция с ботами</h3>
+                        <p>Легко подключается к вашему Telegram-боту через API. Получайте новые контакты прямо в диалог.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <h3>Аналитика в реальном времени</h3>
+                        <p>Отслеживайте количество собранных контактов, эффективность сбора и ROI вашего бота.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="pricing">
+            <div class="container">
+                <h2>Тарифы</h2>
+                <div class="pricing-card popular">
+                    <h3>Стартовый</h3>
+                    <p class="price">Бесплатно<span>/всегда</span></p>
+                    <ul class="pricing-features">
+                        <li>Сбор до 1000 контактов в месяц</li>
+                        <li>Базовая аналитика</li>
+                        <li>Интеграция с Telegram API</li>
+                        <li>Поддержка по email</li>
+                    </ul>
+                    <a href="#contact" class="cta" style="background: linear-gradient(135deg, #10b981, #059669);">Начать бесплатно</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Pro</h3>
+                    <p class="price">990₽<span>/в месяц</span></p>
+                    <ul class="pricing-features">
+                        <li>Сбор до 10 000 контактов в месяц</li>
+                        <li>Расширенная аналитика с прогнозами</li>
+                        <li>API доступ</li>
+                        <li>Приоритетная поддержка</li>
+                    </ul>
+                    <a href="#contact" class="cta">Оформить Pro</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p class="price">2990₽<span>/в месяц</span></p>
+                    <ul class="pricing-features">
+                        <li>Безлимитный сбор контактов</li>
+                        <li>Персональный менеджер</li>
+                        <li>API + SDK для кастомизации</li>
+                        <li>SLA 99.9%</li>
+                    </ul>
+                    <a href="#contact" class="cta">Связаться с нами</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section demo">
+            <div class="container">
+                <h2>Попробуйте в действии</h2>
+                <div class="demo-screenshot">🚀 Сбор контактов в реальном времени</div>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <div class="container">
+                <h2>Свяжитесь с нами</h2>
+                <p>Готовы начать собирать контакты для вашего Telegram-бота? Напишите нам:</p>
+                <p><a href="https://t.me/ваш_бот" target="_blank">🔗 @ваш_бот</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 LM-Collector. Все права защищены.</p>
         </div>
-        <div class="app-content" id="app-content">
-          <!-- будет сгенерировано JS -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features">
-    <h2>Почему FlowTask?</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🎯</div>
-        <h3>Целеполагание</h3>
-        <p>Устанавливайте чёткие цели и разбивайте их на выполнимые шаги.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📊</div>
-        <h3>Аналитика</h3>
-        <p>Визуализируйте свою продуктивность с детальными отчётами.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">⚡</div>
-        <h3>Фокус-режим</h3>
-        <p>Погружайтесь в работу без отвлекающих факторов.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🤖</div>
-        <h3>Авто-планирование</h3>
-        <p>ИИ поможет оптимально распределить задачи по времени.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="app-preview">
-    <h2>Попробуйте FlowTask прямо сейчас</h2>
-    <p>Запустите интерактивную демонстрацию в вашем браузере:</p>
-    <div id="demo-app"></div>
-  </section>
-
-  <section id="pricing">
-    <h2>Тарифы</h2>
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <h3>Бесплатно</h3>
-        <p class="price">0₽</p>
-        <ul>
-          <li>До 10 задач</li>
-          <li>Базовая аналитика</li>
-          <li>Тёмная тема</li>
-        </ul>
-      </div>
-      <div class="pricing-card featured">
-        <h3>Pro</h3>
-        <p class="price">299₽/мес</p>
-        <ul>
-          <li>Безлимитные задачи</li>
-          <li>Расширенная аналитика</li>
-          <li>Авто-планирование</li>
-          <li>Приоритетная поддержка</li>
-        </ul>
-      </div>
-      <div class="pricing-card">
-        <h3>Team</h3>
-        <p class="price">599₽/мес</p>
-        <ul>
-          <li>До 20 участников</li>
-          <li>Коллаборация в реальном времени</li>
-          <li>Общий календарь</li>
-          <li>Админ-панель</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="download">
-    <h2>Скачайте FlowTask</h2>
-    <div class="download-grid">
-      <a href="#" class="download-btn">Windows (.exe)</a>
-      <a href="#" class="download-btn">macOS (.dmg)</a>
-      <a href="#" class="download-btn">Linux (.deb)</a>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 FlowTask. Все права защищены.</p>
-    <nav>
-      <a href="#">О нас</a>
-      <a href="#">Контакты</a>
-      <a href="#">Политика конфиденциальности</a>
-    </nav>
-  </footer>
-
-  <script src="app.js"></script>
+    </footer>
 </body>
 </html>
